@@ -8,7 +8,7 @@
 /* Tamano de cada vector */
 #define N 64
 /* Ancho de bits  */
-#define BITSIZE 16
+#define BITSIZE 10
 
 // Compile-time calculation of ceil(log2(n))
 constexpr int ceil_log2(int n)

@@ -144,18 +144,18 @@ int main() {
     std::fill(y.begin(), y.end(), MAX_POS_VAL);
     total_errors += run_pair_test("Max Euclidean Neg Diff (X=0, Y=MAX)", x, y);
 
-    // 9. Persistencia de memoria static (modificar solo 1 posición de X y 1 de Y)
-    x[0] = 1234;
+   // 9. Persistencia de memoria static (modificar solo 1 posición de X y 1 de Y)
+    x[0] = MAX_POS_VAL / 2;
     coprocessor_main(true, false, 0, (data_t)x[0], (data_t)0, 0);
-    y[N - 1] = 4321;
+    y[N - 1] = MAX_POS_VAL / 3;
     coprocessor_main(false, true, N - 1, (data_t)0, (data_t)y[N - 1], 0);
     total_errors += check_op("Static Persistence [EUC]", x, y, 7);
     total_errors += check_op("Static Persistence [DOT]", x, y, 8);
 
     // 10. Prioridad de writeX sobre writeY cuando ambos son true
-    x[1] = 777;
-    // Se intenta escribir 999 en Y[1] al mismo tiempo, pero debe ganar writeX
-    res_data_t prio_ret = coprocessor_main(true, true, 1, (data_t)777, (data_t)999, 8);
+    x[1] = MAX_POS_VAL / 4;
+    data_t dummy_y = (data_t)(MAX_POS_VAL / 5);
+    res_data_t prio_ret = coprocessor_main(true, true, 1, (data_t)x[1], dummy_y, 8);
     if (prio_ret != 0) {
         std::cout << "[FAIL] Priority writeX&&writeY devolvio "
                   << prio_ret.to_int64() << " (esperado 0)\n";
