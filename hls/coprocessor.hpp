@@ -4,6 +4,7 @@
 /* Contiene el tipo de dato de enteros de precision arbitraria */
 #include "ap_int.h"
 
+
 /* Tamano de cada vector */
 #define N 64
 /* Ancho de bits  */

@@ -27,20 +27,20 @@ res_data_t coprocessor_main(
     } 
 
     else {
-        SIMPLE_LOOP : for (int i = 0; i < N; ++i)
-        {            
-            switch (op_code){
-                case 7:
-                {
-                    data_t diff = x[i] - y[i];
-                    temp += diff * diff;
-                    break;
-                }
-                case 8:
-                    temp += x[i] * y[i];
-                    break;
+        SIMPLE_LOOP: for (int i = 0; i < N; ++i) {
+            data_t a = 0;
+            data_t b = 0;
+
+            if (op_code == 7) {
+                data_t diff = x[i] - y[i];
+                a = diff;
+                b = diff;
+            } else if (op_code == 8) {
+                a = x[i];
+                b = y[i];
             }
-	    }
+            temp += (res_data_t)a * (res_data_t)b;
+}
            
         if(op_code == 7)
             result = hls::sqrt(temp);
