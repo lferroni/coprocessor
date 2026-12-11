@@ -22,7 +22,7 @@ constexpr int ceil_log2(int n)
 /* Tipo de dato para entradas */
 typedef ap_int<BITSIZE> data_t;
 /* Tipo de datos para salidas */
-typedef ap_int<BITSIZE> res_data_t;
+typedef ap_int<2 * BITSIZE + ADDR_BITS - 1> res_data_t;
 
 typedef ap_uint<ADDR_BITS> addr_t;
 
@@ -31,4 +31,5 @@ res_data_t coprocessor_main(    bool writeX,
     bool writeY,
     addr_t addr,
     data_t x_in,
-    data_t y_in);
+    data_t y_in,
+    int op_code);
