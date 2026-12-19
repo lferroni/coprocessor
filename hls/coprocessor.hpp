@@ -6,7 +6,7 @@
 
 
 /* Tamano de cada vector */
-#define N 64
+#define N 1024
 /* Ancho de bits  */
 #define BITSIZE 10
 

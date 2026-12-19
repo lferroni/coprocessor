@@ -14,6 +14,12 @@ res_data_t coprocessor_main(
 
     static data_t x[N];
     static data_t y[N];
+
+    #pragma HLS ARRAY_RESHAPE variable=x cyclic factor=256 dim=1
+    #pragma HLS ARRAY_RESHAPE variable=y cyclic factor=256 dim=1
+    #pragma HLS BIND_STORAGE variable=x type=ram_2p impl=bram
+    #pragma HLS BIND_STORAGE variable=y type=ram_2p impl=bram
+
     res_data_t temp = 0;
     res_data_t result;
 
@@ -28,6 +34,8 @@ res_data_t coprocessor_main(
 
     else {
         SIMPLE_LOOP: for (int i = 0; i < N; ++i) {
+            #pragma HLS PIPELINE II=1
+            #pragma HLS UNROLL factor=256
             data_t a = 0;
             data_t b = 0;
 
