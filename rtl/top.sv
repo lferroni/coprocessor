@@ -120,7 +120,7 @@ module top #(
     .cmd_q_o     (cmd_active)
   );
 
-  coprocessor_main u_coprocessor (
+  coprocessor_main_0 u_coprocessor (
     .ap_clk    (clk),
     .ap_rst    (rst),
     .ap_done   (ap_done),
