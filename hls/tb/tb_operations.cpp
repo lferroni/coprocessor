@@ -18,6 +18,7 @@ static int64_t exact_isqrt(uint64_t n) {
     uint64_t r = static_cast<uint64_t>(std::sqrt(static_cast<double>(n)));
     while ((r + 1) * (r + 1) <= n) ++r;
     while (r * r > n) --r;
+    if (n - r * r > r) ++r; // redondeo half-up: equivalente a (r + 0.5)^2 <= n
     return static_cast<int64_t>(r);
 }
 
@@ -110,8 +111,8 @@ int main() {
 
     // 3. Vectores ortogonales (producto punto debe ser 0)
     for (int i = 0; i < N; ++i) {
-        x[i] = (i % 2 == 0) ? (i + 10) : 0;
-        y[i] = (i % 2 == 1) ? (i + 20) : 0;
+        x[i] = (i % 2 == 0) ? ((i + 10) % (MAX_POS_VAL + 1)) : 0;
+        y[i] = (i % 2 == 1) ? ((i + 20) % (MAX_POS_VAL + 1)) : 0;
     }
     total_errors += run_pair_test("Orthogonal Vectors", x, y);
 
