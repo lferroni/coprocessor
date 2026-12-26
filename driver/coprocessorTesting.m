@@ -5,7 +5,7 @@ N_ELEMENTS=1024;  % define el numero de elementos de cada vector
 if exist('COM_port', 'var') && isvalid(COM_port)
     clear COM_port;
 end
-COM_port = serialport("COM6", 115200);
+COM_port = serialport("COM4", 115200);
 
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
 
@@ -27,7 +27,7 @@ fprintf(h, '%i\n', B);
 fclose(h);
 
 % Calcula valores de referencia para las operaciones, realizadas en forma local en el host
-euc_host = floor(sqrt(sum((A-B).^2)));
+euc_host = round(sqrt(sum((double(A) - double(B)).^2)));
 dot_host = dot(A, B); % dot_host = sum(A.*B)
 
 %% A partir de aca se realizan las operaciones por medio de comandos al coprocesador
