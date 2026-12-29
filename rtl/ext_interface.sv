@@ -67,16 +67,12 @@ module ext_interface #(
   assign is_res = (cmd_i == 5'd7 || cmd_i == 5'd8);
 
   logic [31:0] seg7_data_q;
-  logic        trigger;
 
   always_ff @(posedge clk_i) begin
-    trigger <= 1'b0;
-    if (rst_i) begin
+    if (rst_i)
       seg7_data_q <= '0;
-    end else if (pr_done_i && is_res) begin
+    else if (pr_done_i && is_res)
       seg7_data_q <= result_u32;
-      trigger     <= 1'b1;
-    end
   end
 
   logic [7:0] en_digits_q;
@@ -154,20 +150,8 @@ module ext_interface #(
     .tx_o         (tx_o)
   );
 
-  logic [31:0] bcd;
-  logic        idle;
-
-  unsigned_to_bcd u_to_bcd (
-    .clk     (clk_i),
-    .reset   (rst_i),
-    .trigger (trigger),
-    .in      (seg7_data_q),
-    .idle    (idle),
-    .bcd     (bcd)
-  );
-
-  logic [31:0] bcd_to_display;
-  assign bcd_to_display = is_cmd ? {28'd0, cmd_i[3:0]} : bcd;
+  logic [31:0] hex_to_display;
+  assign hex_to_display = is_cmd ? {28'd0, cmd_i[3:0]} : seg7_data_q;
 
   ss_mux #(
     .SS_FREQ  (1_500),
@@ -176,8 +160,8 @@ module ext_interface #(
     .clk            (clk_i),
     .rst_i          (rst_i),
     .dots           ('0),
-    .enabled_digits ((idle || is_cmd) ? en_digits_q : '0),
-    .bcd            (bcd_to_display),
+    .enabled_digits (en_digits_q),
+    .bcd            (hex_to_display),
     .ss_select      (anodes_o),
     .ss_value       (segments_o)
   );
