@@ -53,7 +53,7 @@ the memory implementation for us.
 
 ### Latency and Throughput
 
-Latency and Initiation Interval (`II`) were obtained from the **Vitis HLS C Synthesis** reports; core throughput is computed as `f_clk / II` and `(f_clk / II) * 1024` (elements/s):
+Latency and Initiation Interval (`II`) were obtained from the **Vitis HLS C Synthesis** reports; core throughput is computed as `f_clk / II`:
 
 | Clock Frequency | Latency (cycles) | Latency (ns) | Interval / II (cycles) |
 | :--- | :---: | :---: | :---: |
@@ -61,7 +61,7 @@ Latency and Initiation Interval (`II`) were obtained from the **Vitis HLS C Synt
 | **136 MHz (7.35 ns)** | 27 | 197.91 | 28 |
 
 - Raising the clock to **136 MHz** adds 3 pipeline cycles (`24 -> 27`) but lowers execution time from **240.00 ns** to **197.91 ns** (~17.5% faster).
-- **Core throughput**: **4.00 Mops/s** (`4.096 Gelements/s`) at 100 MHz, and **4.86 Mops/s** (`4.97 Gelements/s`) at 136 MHz. *(Host-to-FPGA end-to-end throughput is bounded by the 115200 baud UART link.)*
+- **Core throughput**: **4.00 Mops/s** at 100 MHz, and **4.86 Mops/s** at 136 MHz.
 
 ### Resource Usage
 
