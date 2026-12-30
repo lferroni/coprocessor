@@ -12,14 +12,14 @@ Vector coprocessor for **Euclidean Distance** and **Dot Product** (1024-element,
 ## Build
 
 1. **Package the HLS IP (Vitis HLS):**
-   - Create an HLS project with `hls/coprocessor.cpp` and `hls/coprocessor.hpp` (top function: `coprocessor_main`, target clock period: `7.35 ns`).
+   - Create an HLS project with `hls/coprocessor.cpp` and `hls/coprocessor.hpp` (top function: `coprocessor_main`, target clock period: `7.33 ns`).
    - Run **C Synthesis** and **Export RTL** as a Vivado IP. *(Optional: run C/RTL verification with `hls/tb/tb_operations.cpp`.)*
 2. **Assemble the Vivado project:**
    - Create an RTL project and add all files in `rtl/` (set `rtl/top.sv` as top).
    - Add the constraints (`nexysa7/constraints.xdc`) and the Clocking Wizard IP (located in `nexysa7/ip/clk_wiz_0/clk_wiz_0.xci`, configured for 136 MHz).
-   - Add the exported HLS IP path under **Settings -> IP -> Repository**, then add `coprocessor_main` from the IP Catalog with default instance name `coprocessor_main_0`.
+   - Add the exported HLS IP path under **Settings -> IP -> Repository** or open the IP Catalog, right-click the new tab and click Add Repository, there paste the location of your unzipped export, then add `coprocessor_main` from the IP Catalog with default instance name `coprocessor_main_0`.
 3. **Implement and program:**
-   - Run Synthesis, Implementation, and Generate Bitstream, then program the board via Hardware Manager.
+   - Run Synthesis, Implementation, and Generate Bitstream, then program the board via Hardware Managr.
    - **Estimated build time from Synthesis to Bitstream:** (falta esto, especificando cuanto se demoro y las specs del pc).
 4. **Verify over UART (MATLAB):**
    - Set the board's COM port in `driver/coprocessorTesting.m` (115200 baud) and run the script.
@@ -49,7 +49,7 @@ the memory implementation for us.
 ### Operating Frequency
 
 - Vitis HLS estimated a maximum frequency of **137.37 MHz** (`7.28 ns`) from the initial `10 ns` synthesis, which failed timing when applied directly.
-- Relaxing the constraint closed timing at **136.45 MHz** (`7.33 ns`) in Vitis HLS, and at **136 MHz** (`7.35 ns`) in Vivado implementation.
+- Relaxing the constraint closed timing at **136.45 MHz** (`7.33 ns`) in Vitis HLS, and at **133 MHz** (`7.52 ns`) in Vivado implementation.
 
 ### Latency and Throughput
 
@@ -70,7 +70,12 @@ Measured for `coprocessor_main` (`partition=128`, `unroll=256`, `136 MHz`, targe
 | Stage | DSP | FF | LUT |
 | :--- | :---: | :---: | :---: |
 | **Vitis HLS C Synthesis** (136 MHz) | 128 (53.33%) | 18,148 (14.31%) | 29,876 (47.12%) |
-| **Vivado Implementation** (136 MHz, core) | 240 (100.00%) | 13,428 (10.59%) | 13,506 (21.30%) |
+| **Vivado Implementation** (133 MHz, core) | 240 (100.00%) | 13,414 (10.58%) | 13,497 (21.29%) |
 
 During C Synthesis, HLS maps half of the multiplications to LUTs and half to DSP48E1 MACs (`128` DSPs); Vivado implementation maps additional multiplications to all **240** DSPs, cutting LUT usage by more than half.
 
+### Synthesis and Implementation time
+
+Synthesis and implementation ran in a personal computer equipped with an AMD Ryzen 5 5500, NVIDIA GeForce RTX 3060 and 16 GB of RAM.
+Synthesis time: 44 seconds
+Implementation time: 7 minutes and 9 seconds

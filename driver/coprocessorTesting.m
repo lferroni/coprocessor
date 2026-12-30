@@ -29,7 +29,6 @@ fclose(h);
 % Calcula valores de referencia para las operaciones, realizadas en forma local en el host
 euc_host = round(sqrt(sum((double(A) - double(B)).^2)));
 dot_host = dot(A, B); % dot_host = sum(A.*B)
-
 %% A partir de aca se realizan las operaciones por medio de comandos al coprocesador
 
 % Los siguientes comandos son con formato tentativo. 
@@ -44,7 +43,8 @@ write2dev('VectorB.txt','BRAMB',COM_port);
 
 euc_device = command2dev('eucDist', COM_port); %realiza el calculo de la distancia Euclideana entre dos vectores y envia el resultado por la UART
 dot_device = command2dev('dotProd', COM_port); %realiza el calculo del producto punto entre dos vectores y envia el resultado por la UART
-
+euc_hex = dec2hex(euc_device);
+dot_hex = dec2hex(dot_device);
 %% Validacion.
 % Los resultados _diff deberian ser 0 (o cercanos, dependiendo de su
 % decision de diseno en el diseno del coprocesador). Si no es 0, indique
@@ -52,3 +52,4 @@ dot_device = command2dev('dotProd', COM_port); %realiza el calculo del producto 
 
 euc_diff = euc_host - euc_device
 dot_diff = dot_host - dot_device
+display('revisar variables "hex" para comparar con los displays de la tarjeta')
