@@ -57,7 +57,7 @@ Latency and Initiation Interval (`II`) were obtained from the **Vitis HLS C Synt
 | Clock Frequency | Latency (cycles) | Latency (ns) | Interval / II (cycles) |
 | :--- | :---: | :---: | :---: |
 | **100 MHz (10 ns)** | 24 | 240.00 | 25 |
-| **136 MHz (7.35 ns)** | 27 | 197.91 | 28 |
+| **136.45 MHz (7.33 ns)** | 27 | 197.91 | 28 |
 
 - Raising the clock to **136 MHz** adds 3 pipeline cycles (`24 -> 27`) but lowers execution time from **240.00 ns** to **197.91 ns** (~17.5% faster).
 - **Core throughput**: **4.00 Mops/s** at 100 MHz, and **4.86 Mops/s** at 136 MHz.
@@ -68,7 +68,7 @@ Measured for `coprocessor_main` (`partition=128`, `unroll=256`, `136 MHz`, targe
 
 | Stage | DSP | FF | LUT |
 | :--- | :---: | :---: | :---: |
-| **Vitis HLS C Synthesis** (136 MHz) | 128 (53.33%) | 18,148 (14.31%) | 29,876 (47.12%) |
+| **Vitis HLS C Synthesis** (136.45 MHz) | 128 (53.33%) | 18,148 (14.31%) | 29,876 (47.12%) |
 | **Vivado Implementation** (133 MHz, core) | 240 (100.00%) | 13,414 (10.58%) | 13,497 (21.29%) |
 
 During C Synthesis, HLS maps half of the multiplications to LUTs and half to DSP48E1 MACs (`128` DSPs); Vivado implementation maps additional multiplications to all **240** DSPs, cutting LUT usage by more than half.
