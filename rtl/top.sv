@@ -1,6 +1,6 @@
 module top #(
   parameter int BAUD_RATE = 115200,
-  parameter int CLK_FREQ  = 136_000_000,
+  parameter int CLK_FREQ  = 133_000_000,
   parameter int W         = 10,
   parameter int N         = 1024
 ) (

@@ -16,7 +16,7 @@ Vector coprocessor for **Euclidean Distance** and **Dot Product** (1024-element,
    - Run **C Synthesis** and **Export RTL** as a Vivado IP. *(Optional: run C/RTL verification with `hls/tb/tb_operations.cpp`.)*
 2. **Assemble the Vivado project:**
    - Create an RTL project and add all files in `rtl/` (set `rtl/top.sv` as top).
-   - Add the constraints (`nexysa7/constraints.xdc`) and the Clocking Wizard IP (located in `nexysa7/ip/clk_wiz_0/clk_wiz_0.xci`, configured for 136 MHz).
+   - Add the constraints (`nexysa7/constraints.xdc`) and the Clocking Wizard IP (located in `nexysa7/ip/clk_wiz_0/clk_wiz_0.xci`, configured for 133 MHz).
    - Add the exported HLS IP path under **Settings -> IP -> Repository** or open the IP Catalog, right-click the new tab and click Add Repository, there paste the location of your unzipped export, then add `coprocessor_main` from the IP Catalog with default instance name `coprocessor_main_0`.
 3. **Implement and program:**
    - Run Synthesis, Implementation, and Generate Bitstream, then program the board via Hardware Managr.
